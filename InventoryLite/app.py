@@ -18,6 +18,7 @@ with app.app_context():
 @app.route("/")
 def index():
     items = InventoryItem.query.all()
+
     return render_template(
         "index.html",
         items=items
