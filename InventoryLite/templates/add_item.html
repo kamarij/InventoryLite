@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Add Item</h1>
+
+<form method="POST">
+
+<label>Name</label>
+<input type="text"
+       name="name"
+       required>
+
+<label>Description</label>
+<input type="text"
+       name="description">
+
+<label>Quantity</label>
+<input type="number"
+       name="quantity"
+       required>
+
+<label>Reorder Level</label>
+<input type="number"
+       name="reorder"
+       required>
+
+<button type="submit">
+Add Item
+</button>
+
+</form>
+
+{% endblock %}

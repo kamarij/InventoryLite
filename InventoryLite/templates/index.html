@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Inventory Dashboard</h1>
+
+<table>
+
+<tr>
+    <th>Name</th>
+    <th>Quantity</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+
+{% for item in items %}
+
+<tr>
+
+<td>{{ item.ItemName }}</td>
+
+<td>{{ item.Quantity }}</td>
+
+<td>
+
+{% if item.is_low_stock() %}
+⚠ Low Stock
+{% else %}
+In Stock
+{% endif %}
+
+</td>
+
+<td>
+
+<a href="/delete/{{ item.ItemID }}">
+Delete
+</a>
+
+</td>
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endblock %}
