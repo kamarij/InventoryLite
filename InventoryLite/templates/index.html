@@ -17,27 +17,23 @@
 
 <tr>
 
-<td>{{ item.ItemName }}</td>
+    <td>{{ item.ItemName }}</td>
 
-<td>{{ item.Quantity }}</td>
+    <td>{{ item.Quantity }}</td>
 
-<td>
+    <td>
+    {% if item.is_low_stock() %}
+        ⚠ Low Stock
+    {% else %}
+        In Stock
+    {% endif %}
+    </td>
 
-{% if item.is_low_stock() %}
-⚠ Low Stock
-{% else %}
-In Stock
-{% endif %}
-
-</td>
-
-<td>
-
-<a href="/delete/{{ item.ItemID }}">
-Delete
-</a>
-
-</td>
+    <td>
+        <a href="/delete/{{ item.ItemID }}">
+            Delete
+        </a>
+    </td>
 
 </tr>
 
