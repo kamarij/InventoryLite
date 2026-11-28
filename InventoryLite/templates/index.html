@@ -29,11 +29,19 @@
     {% endif %}
     </td>
 
-    <td>
-        <a href="/delete/{{ item.ItemID }}">
-            Delete
-        </a>
-    </td>
+<td>
+
+    <a href="/edit/{{ item.ItemID }}">
+        Edit
+    </a>
+
+    |
+
+    <a href="/delete/{{ item.ItemID }}">
+        Delete
+    </a>
+
+</td>
 
 </tr>
 

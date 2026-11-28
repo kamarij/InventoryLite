@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>Edit Item</h1>
+
+<form method="POST">
+
+    <label>Name</label><br>
+    <input type="text"
+           name="name"
+           value="{{ item.ItemName }}"
+           required><br><br>
+
+    <label>Description</label><br>
+    <input type="text"
+           name="description"
+           value="{{ item.Description }}"><br><br>
+
+    <label>Quantity</label><br>
+    <input type="number"
+           name="quantity"
+           value="{{ item.Quantity }}"
+           required><br><br>
+
+    <label>Reorder Level</label><br>
+    <input type="number"
+           name="reorder"
+           value="{{ item.ReorderLevel }}"
+           required><br><br>
+
+    <button type="submit">
+        Save Changes
+    </button>
+
+</form>
+
+{% endblock %}

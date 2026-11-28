@@ -57,7 +57,38 @@ def add_item():
         "add_item.html"
     )
 
+@app.route("/edit/<int:id>", methods=["GET", "POST"])
+def edit_item(id):
 
+    item = InventoryItem.query.get_or_404(id)
+
+    if request.method == "POST":
+
+        quantity = int(
+            request.form["quantity"]
+        )
+
+        if quantity < 0:
+            return "Quantity cannot be negative."
+
+        item.ItemName = request.form["name"]
+        item.Description = request.form["description"]
+        item.Quantity = quantity
+        item.ReorderLevel = int(
+            request.form["reorder"]
+        )
+
+        db.session.commit()
+
+        return redirect(
+            url_for("index")
+        )
+
+    return render_template(
+        "edit_item.html",
+        item=item
+    )
+    
 @app.route("/delete/<int:id>")
 def delete_item(id):
 
