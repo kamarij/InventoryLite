@@ -23,7 +23,9 @@
 
     <td>
     {% if item.is_low_stock() %}
-        ⚠ Low Stock
+        <span style="color:red;">
+⚠ Low Stock
+</span>
     {% else %}
         In Stock
     {% endif %}
@@ -37,7 +39,8 @@
 
     |
 
-    <a href="/delete/{{ item.ItemID }}">
+    <a href="/delete/{{ item.ItemID }}"
+   onclick="return confirm('Delete this item?');">
         Delete
     </a>
 
