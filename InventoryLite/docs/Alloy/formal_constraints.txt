@@ -1,0 +1,19 @@
+InventoryLite Formal Constraints
+
+Invariant 1:
+Quantity >= 0
+
+Explanation:
+Inventory quantities must never be negative.
+
+Invariant 2:
+ReorderLevel >= 0
+
+Explanation:
+Reorder levels must never be negative.
+
+Low Stock Rule:
+Quantity <= ReorderLevel
+
+Explanation:
+Item is considered low stock when its quantity is below or equal to the reorder threshold.
